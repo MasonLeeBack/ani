@@ -30,11 +30,11 @@ private:
         FLOAT       fDeaccelStart;
         FLOAT       fDeaccelEnd;
 
-        BOOLEAN     bVisible;
-        BOOLEAN     bUseTargetPos;
+        bool     bVisible;
+        bool     bUseTargetPos;
     public:
         void advanceTime(float ftime_elapsed);
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end);
     };
 
     class CAObject_Alpha : public CAObject {
@@ -47,7 +47,7 @@ private:
         DWORD       dwClr;
     public:
         void advanceTime(float ftime_elapsed);
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr);
     };
 
     class CAObject_TextureAlpha : public CAObject_Alpha {
@@ -58,7 +58,7 @@ private:
         static void restoreRenderer();
 
         void render();
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, LPDIRECT3DTEXTURE8 ptex);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, LPDIRECT3DTEXTURE8 ptex);
     };
 
     class CAObject_Alpha_Stencil : public CAObject_TextureAlpha {
@@ -69,7 +69,7 @@ private:
         static void restoreRenderer();
 
         void render();
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, INT stencil_ref);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, INT stencil_ref);
     };
 
     class CAObject_Stencil : public CAObject {
@@ -80,7 +80,7 @@ private:
         static void restoreRenderer();
 
         void render();
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, INT stencil_ref);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, INT stencil_ref);
     };
 
     class CAObject_CubeMap_Stencil : public CAObject_Stencil {
@@ -91,7 +91,7 @@ private:
         static void restoreRenderer();
 
         void render();
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, INT stencil_ref, LPDIRECT3DCUBETEXTURE8 pcube_tex);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, INT stencil_ref, LPDIRECT3DCUBETEXTURE8 pcube_tex);
     };
 
     class CAObject_Glimmer : public CAObject_TextureAlpha {
@@ -102,7 +102,7 @@ private:
         static void restoreRenderer();
 
         void render();
-        void init(const D3DVECTOR* vel, const D3DMATRIX* otw, D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, LPDIRECT3DTEXTURE8 ptex, INT stencil_ref);
+        void init(const D3DVECTOR& vel, const D3DMATRIX& otw, const D3DVECTOR* ptarget, BsMesh* pmesh, FLOAT fvis_start, FLOAT fvis_end, FLOAT faccel_start, FLOAT faccel_end, FLOAT fdeaccel_start, FLOAT fdeaccel_end, FLOAT falpha_max, FLOAT ffade_in_end, FLOAT ffade_out_start, DWORD dwclr, LPDIRECT3DTEXTURE8 ptex, INT stencil_ref);
     };
 
     CAObject_CubeMap_Stencil fullLogo;
@@ -155,6 +155,9 @@ public:
     void init();
     void render();
     void renderAlpha();
+#ifdef ANI_FULL_INTRO
+    void renderHalos();
+#endif
     void advanceTime(float elapsed_time);
 };
 

@@ -22,7 +22,7 @@ public:
     void use();
 
     void lookAt(const D3DVECTOR& cam_pos, const D3DVECTOR& look_pt, const D3DVECTOR& up);
-    void translate(D3DVECTOR* rv);
+    void translate(const D3DVECTOR& rv);
 };
 
 class BsNebulaCamera : public BsCamera {

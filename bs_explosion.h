@@ -15,10 +15,28 @@ typedef struct {
     D3DVECTOR   angularVel;
     FLOAT       delayTime;
     FLOAT       sDist;
-    WORD*       pIndexArray;
+    SHORT*      pIndexArray;
     INT         nPrims;
     INT         nTopSurfaceTri;
 } frag;
+
+typedef struct {
+    short       used;           // 0 = free, otherwise number of the owning fragment
+    union {
+        struct { WORD neighborl, neighborf, neighborr; };
+        WORD    neighbor[3];
+    };
+    union {
+        struct { WORD vi1, vi2, vi3; };
+        WORD    vi[3];
+    };
+} tri;
+
+typedef struct {
+    D3DVECTOR   pos;
+    D3DVECTOR   norm;
+    DWORD       rgba;
+} expFVF;
 
 class BsExpl {
 private:
@@ -30,15 +48,15 @@ private:
     INT                     searchOrder[3];
     INT                     TrianglesInMesh[40];
 
-    void addTriangleToMesh();
+    void addTriangleToMesh(tri* pTriList, int triangleIndex, int remaining);
 
     D3DVertexBuffer         VB;
-    SHORT*                  pIndices;
+    WORD*                   pIndices;
     INT                     d3dVertexCount;
 
     BsQRand                 swap;
 
-    void InitFragVars();
+    void initFragVars(int fragIndex);
 
     D3DVECTOR               blurCenter;
 
@@ -57,10 +75,10 @@ public:
 
     static D3DTexture       CirTex;
 
-    BOOLEAN         bIsInner;
+    bool         bIsInner;
 
-    void create();
-    void render();
+    void create(int tesselation, int averageTrianglesInBlob, float SphereInnerRing, float SphereOuterRing, float explodeStart, float vanishEnd, bool Inner);
+    void render(); // not present in this binary
 
 };
 

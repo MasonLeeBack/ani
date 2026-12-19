@@ -26,6 +26,7 @@ inline DWORD GetMaxMipCountFromSize(DWORD size )
 	return c;
 }
 
+void CreateAlphaCircleTexture(int noise, int seed, LPDIRECT3DTEXTURE8 pTexture);
 void CreateGlowTexture(int width,int height,int colorScale,int noise,int seed, LPDIRECT3DTEXTURE8 pTexture);
 
 unsigned long* CreatePlasmaData(int nSize, int nNoise, int nRngSeed, int nClrMask, int nClrSeed, bool bUseClrSeed, unsigned int intensityMax, int negativeProb);

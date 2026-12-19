@@ -22,7 +22,7 @@ public:
     D3DMATRIX       glowOTW;
     D3DMATRIX       jewelOTW;
 
-    D3DLIGHT8       d3dLight;
+    D3DLIGHT8       d3dLight[4];
     D3DMATERIAL8    d3dMaterial;
 
     void create();

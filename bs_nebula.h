@@ -24,14 +24,14 @@ private:
         FLOAT               fMaxAlpha;
         FLOAT               fFadeInEnd;
         FLOAT               fFadeOutStart;
-        BOOLEAN             bVisible;
+        bool             bVisible;
         FLOAT               fAlpha;
 
         static void setupRenderer();
         static void resetRenderer();
 
         void render(); // Sadly omitted :(
-        void init(float fstart, float fend, float ffade_in_end, float ffade_out_start, float fmax_alpha, BsMesh* pmesh, LPDIRECT3DTEXTURE8 ptex, const D3DMATRIX* otw);
+        void init(float fstart, float fend, float ffade_in_end, float ffade_out_start, float fmax_alpha, BsMesh* pmesh, LPDIRECT3DTEXTURE8 ptex, const D3DMATRIX& otw);
         void advanceTime(float ftime);
     };
 
@@ -43,10 +43,11 @@ private:
         static void resetRenderer();
 
         void render();
-        void init();
+        void init(float fstart, float fend, float ffade_in_end, float ffade_out_start, float fmax_alpha, BsMesh* pmesh, LPDIRECT3DTEXTURE8 ptex, const D3DMATRIX& otw, const D3DMATRIX& blend);
     };
 
     class MoteFO : public FadeObject {
+    public:
         DWORD               dwClr;
 
         FLOAT               fScaleX;
@@ -57,8 +58,8 @@ private:
         FLOAT               fGlowAlpha;
 
         void render();
-        void init();
-        void advanceTime();
+        void init(float fstart, float fend, float ffade_in_end, float ffade_out_start, float fmax_alpha, BsMesh* pmesh, LPDIRECT3DTEXTURE8 ptex, const D3DMATRIX& otw, float fscalex, float fscaley, float fglow_scalex, float fglow_scaley, float fmax_glow_alpha, DWORD dwclr);
+        void advanceTime(float ftime);
     };
 
     MoteFO          motes[30];
@@ -85,6 +86,9 @@ public:
     void advanceTime(float elapsed_time);
     void render();
     void renderMotes();
+
+    // Not in the original; AlphaMask was reachable some other way.
+    D3DTexture* getAlphaMask() { return &AlphaMask; }
 };
 
 #endif // __BS_NEBULA_H__

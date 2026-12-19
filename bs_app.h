@@ -30,7 +30,7 @@ public:
 
     DWORD           dwLastTick;
 
-    static FLOAT    fRunTime;
+    static const FLOAT fRunTime;
 
     BsCamera        logoCamera;
     BsExpCamera     expCamera;
@@ -38,10 +38,14 @@ public:
 
     INT             bootIteration;
 
-    BOOLEAN init();
+    bool init();
     void run();
+
+#ifdef ANI_FULL_INTRO
+    void renderIntro();     // bs_intro.cpp
+#endif
 };
 
-void AnipRunAnimation();
+extern "C" void AnipRunAnimation();      // called by animate.c
 
 #endif // __BS_APP_H__

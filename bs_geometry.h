@@ -13,8 +13,8 @@ VOID CreateSphere_Strip(
     FLOAT rad,
     INT nrings,
     INT nsegs,
-    D3DVECTOR origin,
-    LPDIRECT3DVERTEXBUFFER8 pvb,
+    const D3DVECTOR& origin,
+    D3DVertexBuffer* pvb,
     DWORD fvf,
     FLOAT arc
 );
@@ -22,11 +22,10 @@ VOID CreateSphere_Strip(
 VOID CreateQuad_Fan(
     FLOAT width,
     FLOAT height,
-    D3DVECTOR* origin,
-    LPDIRECT3DVERTEXBUFFER8 pvb,
+    const D3DVECTOR& origin,
+    D3DVertexBuffer* pvb,
     DWORD fvf,
-    BOOLEAN bxy_plane,
-    LPD3DVECTOR* pv
+    bool bxy_plane
 );
 
 VOID CreateCylinderTube_Strip(
@@ -37,7 +36,17 @@ VOID CreateCylinderTube_Strip(
     float fArc,
     float fUScalar,
     float fVScalar,
-    D3DVECTOR* origin,
+    const D3DVECTOR& origin,
+    D3DVertexBuffer* pvb,
+    DWORD fvf
+);
+
+VOID CreateTorus_Strip(
+    float rad_inner,
+    float rad_outer,
+    int nrings,
+    int nsegs,
+    const D3DVECTOR& origin,
     D3DVertexBuffer* pvb,
     DWORD fvf
 );

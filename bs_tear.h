@@ -26,9 +26,9 @@ private:
 
     FLOAT       fTime;
 
-    void createTopMesh();
-    void createMidMesh();
-    void createLowMesh();
+    void createTopMesh(int id, int nverts_edge, float (*pfn_weight_right)(float, float, float), float (*pfn_weight_left)(float, float, float), const D3DVECTOR& v0, const D3DVECTOR& v1, const D3DVECTOR& v2, bool btex);
+    void createMidMesh(int id, int nverts_edge, float (*pfn_weight)(float, float, float), float (*pfn_color)(float, float, float), const D3DVECTOR& v0, const D3DVECTOR& v1, const D3DVECTOR& v2, const D3DVECTOR& v3, const D3DCOLORVALUE& c0, const D3DCOLORVALUE& c1, const D3DCOLORVALUE& c2, const D3DCOLORVALUE& c3);
+    void createLowMesh(int id, int nverts_edge, float (*pfn_weight)(float, float, float), float (*pfn_color)(float, float, float), const D3DVECTOR& v0, const D3DVECTOR& v1, const D3DVECTOR& v2, const D3DVECTOR& v3, const D3DCOLORVALUE& c0, const D3DCOLORVALUE& c1, const D3DCOLORVALUE& c2, const D3DCOLORVALUE& c3);
 
     void init();
 
